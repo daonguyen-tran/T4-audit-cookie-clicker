@@ -1,5 +1,6 @@
 import { useState,useEffect } from 'react'
 import './Clicker.css'
+import Amelioration from './amelioration'
 
 
 export default function Clicker() {
@@ -40,6 +41,7 @@ export default function Clicker() {
 
   return (
     <>
+      <Amelioration addGainSecond={addGainSecond} addGainClick={addGainClick}/>
       <div>
       </div>
       <h1>Gold : {Math.round(gold)}</h1>

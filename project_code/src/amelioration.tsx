@@ -1,8 +1,13 @@
 import { useEffect, useState } from "react";
 
+enum Type {
+    select,
+    click
+}
 
 interface AmeliorationProps {
-    gold: number;
+    addGainSecond: (gain: number, price: number) => void;
+    addGainClick: (gain: number, price: number) => void;
 }
 
 interface Upgrade {
@@ -12,34 +17,38 @@ interface Upgrade {
     description: string;
     multiplier: number;
     isPurchased: boolean;
+    type: Type;
 }
 
-export default function Amelioration({gold}: AmeliorationProps) {
+export default function Amelioration({addGainSecond, addGainClick}: AmeliorationProps) {
     const [selectedUpgrade, setSelectedUpgrade] = useState<Upgrade | null>(null);
     const [upgrades, setUpgrades] = useState<Upgrade[]>([
         {
             id: 1,
             name: "Formation Excel",
-            cost: 50,
+            cost: 10,
             description: "Améliore l'efficacité bureautique (+0.1/productivité)",
-            multiplier: 0.1,
+            multiplier: 5,
             isPurchased: false,
+            type: Type.click
         },
         {
             id: 2,
             name: "Assistant RH",
-            cost: 150,
+            cost: 20,
             description: "Ajoute un assistant pour générer plus (+0.3/productivité)",
-            multiplier: 0.3,
+            multiplier: 5,
             isPurchased: false,
+            type: Type.select
         },
         {
             id: 3,
             name: "Système automatisé",
-            cost: 300,
+            cost: 30,
             description: "Automatise des tâches répétitives (+0.5/productivité)",
-            multiplier: 0.5,
+            multiplier: 3,
             isPurchased: false,
+            type: Type.select
         },
     ]);
     
@@ -48,7 +57,13 @@ export default function Amelioration({gold}: AmeliorationProps) {
         setSelectedUpgrade(upgrade);
     }
 
-    const handleClick = (id: number) => {
+    const handleClick = (upgrade: Upgrade) => {
+        if (upgrade.type == Type.click) {
+            addGainClick(upgrade.multiplier, upgrade.cost);
+        }
+        else {
+            addGainSecond(upgrade.multiplier, upgrade.cost);
+        }
         console.log('Acheté');
     }
 
@@ -66,7 +81,7 @@ export default function Amelioration({gold}: AmeliorationProps) {
                             {upgrade.name}
                         </button>
                         
-                        <button onClick={()=>handleClick(upgrade.id)}>Acheter</button>
+                        <button onClick={()=>handleClick(upgrade)}>Acheter</button>
                     </li>
                 ))
                 }
