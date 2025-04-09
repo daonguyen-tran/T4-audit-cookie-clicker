@@ -1,6 +1,7 @@
 import { useState,useEffect } from 'react'
 import './Clicker.css'
 
+
 export default function Clicker() {
   const [gold, setGold] = useState(0)
   const [gainSecond, setGainSecond] = useState(0)
@@ -30,10 +31,10 @@ export default function Clicker() {
   }
   useEffect(() => {
     const interval = setInterval(() => {
-      setGold((gold) => gold + gainSecond)
+      setGold((gold) => gold + gainSecond/100)
       console.log(`Click gains set to: ${gainSecond}`)
 
-    }, 1000);
+    }, 10);
     return () => clearInterval(interval);
 }, [gainSecond]);
 
@@ -41,12 +42,13 @@ export default function Clicker() {
     <>
       <div>
       </div>
-      <h1>Gold : {gold}</h1>
+      <h1>Gold : {Math.round(gold)}</h1>
       <h2>Click Gain : {gainClick}</h2>
       <h2>Second Gain : {gainSecond}</h2>
       <div className="card">
         <button onClick={() => setGold((gold) => gold + gainClick)}>
           DOCUMENT
+
         </button>
         <button onClick={() => addGainClick(1,10)}>
           Gain Click +1 || Price = 10
