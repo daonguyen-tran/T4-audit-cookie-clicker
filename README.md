@@ -1,42 +1,41 @@
-# T4
+# T4 : prototype
 
-- Nom du groupe : 
-- Membres du groupe : 
+- Nom du groupe : 「 CHINTOK HENSHIN 」
+- Membres du groupe : Michel BUI, Arno PAUMIER, Daonguyen TRAN, Yang VALLEE
 - Liens vers les évaluations T4 :
   - lien 1
   - lien 2
   - ...
 
-
-## Instructions de fork : 
-
-- forker ce dépôt
-- le nommer du code complet du groupe t4
-- ajouter le lien dans le doc des groupes
-- supprimer les instructions de fork du README.md
-
-
 ## Présentation du projet
 
-Présentation globale en une phrase.
+Prototype est un jeu incrémetal où vous incarnez un chef de service responsable de la bonne exécution du processus<sup>1</sup> de création de valeurs. Votre objectif est de produire le plus de valeur possible cependant plus vous en produisez plus il y a de chances que vous aurez des dysfonctionnemnts<sup>2</sup> dans votre production. Il vous faudra trouver un équilibre entre production et dysfonctionnement. Vous aurez le choix entre produire sans compter en mettant sous le tapis les dysfonctionnements de votre service ou de produire moins mais en résolvant les dysfonctionnements. Vous aurez également la visite régulière d'un auditeur<sup>3</sup> à qui vous pourrez dire la vérité ou non sur votre état de production.
+
+Une minute de jeu équivaut à un mois de production.
+
+<sup>1</sup> Un processus est un enchaînement d’activités complémentaires et indépendantes ayant une finalité commune.
+
+<sup>2</sup> Un dysfonctionnement est un état dans lequel se trouve une activité qui ne produit plus correctement et risque de porter préjudice sur le long terme.
+
+<sup>3</sup> Un auditeur est une personne qui a pour objectif de vérifier en toute neutralité le bon fonctionnement d'un processus.
 
 ### Captures d'écran
 
 ### Procédures d'installation et d'exécution
 
-## Cahier des charges
-
-Pour un exemple de ce qui est attenu, voir https://gitlab.unistra.fr/T234/t4-exemple
-
 ### Objectifs pédagogiques
 
-Identifier 1 à 3 objectifs, avec un titre et une explication d'une phrase.
+- La gestion d'un procesus qui se développe et produit de plus en plus le risque de voir apparaître des dysfonctionnements augmentent.
+- L’audit permet de régler les dysfonctionnements d’un processus.
 
-#### Objectifs pédagogiques avancés 
+#### Objectifs pédagogiques avancés
 
 Pareil, mais qui nécessite plus de developpement.
 
 #### Références
+
+- https://www.unistra.fr/service-audit-interne
+- https://fr.wikipedia.org/wiki/Cookie_Clicker
 
 ### Description des fonctionnalités
 
@@ -59,4 +58,3 @@ Tout ce qui doit encadrer le développement.
 ### Fonctionnalités et scénarios avancés
 
 Pareil, mais qui nécessite plus de developpement.
-
