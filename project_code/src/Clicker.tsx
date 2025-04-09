@@ -42,31 +42,41 @@ export default function Clicker() {
 }, [gainSecond]);
 
 
-  return (
-    <>
-      <Amelioration addGainSecond={addGainSecond} addGainClick={addGainClick}/>
-      <div id="myProgress">
-          <div id="myBar"></div>
-      </div>
-      <ProgressBar progress={progress} color="bg-blue-500" />
-      <h1>Gold : {Math.round(gold)}</h1>
-      <h2>Click Gain : {gainClick}</h2>
-      <h2>Second Gain : {gainSecond}</h2>
-      <div className="card">
-        <button onClick={() => setGold((gold) => gold + gainClick)}>
-          DOCUMENT
+return (
+  <>
+    <div className="clicker">
 
-        </button>
-        <button onClick={() => addGainClick(1,10)}>
-          Gain Click +1 || Price = 10
-        </button>
-        <button onClick={() => addGainSecond(1,10)}>
-          Gain Second +1 || Price = 10
-        </button>
-        
+
+
+
+        <div className="click-zone">
+          <div id="myProgress">
+            <div id="myBar"></div>
+          </div>
+          <ProgressBar progress={progress} color="bg-blue-500" />
+          <h1 className='text-red'>Gold : {Math.round(gold)}</h1>
+          <h2>Click Gain : {gainClick}</h2>
+          <h2>Second Gain : {gainSecond}</h2>
+
+          <button onClick={() => setGold((gold) => gold + gainClick)}>
+            DOCUMENT
+          </button>
+          <button onClick={() => addGainClick(1, 10)}>
+            Gain Click +1 || Price = 10
+          </button>
+          <button onClick={() => addGainSecond(1, 10)}>
+            Gain Second +1 || Price = 10
+          </button>
+        </div>
+    
+      <div className="amelioration-zone">
+          <Amelioration addGainSecond={addGainSecond} addGainClick={addGainClick} />
       </div>
-    </>
-  )
+    </div>
+
+  </>
+)
+
 
 }
 

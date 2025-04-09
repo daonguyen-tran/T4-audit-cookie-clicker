@@ -1,64 +1,82 @@
-/* Base */
-#root {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(to bottom, #1e1e2f, #2a2a3f);
+/* GENERAL */
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(145deg, #0f0c29, #302b63, #24243e);
   color: #f1f1f1;
-  border-radius: 16px;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
-/* Progress bar container */
+/* CONTAINER PRINCIPAL */
+.clicker {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* ZONE DE CLIC */
+.click-zone {
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(97, 218, 251, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* ZONE D'AMÉLIORATION */
+.amelioration-zone {
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(251, 218, 97, 0.2);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* BARRE DE PROGRESSION */
 #myProgress {
   width: 100%;
-  height: 25px;
-  background-color: #222;
-  border-radius: 12px;
+  height: 30px;
+  background-color: #333;
+  border-radius: 15px;
   overflow: hidden;
-  margin: 20px 0;
-  box-shadow: inset 0 0 5px #000, 0 0 10px #61dafb66;
+  margin-bottom: 1rem;
 }
 
-/* Inner progress bar */
 #myBar {
   height: 100%;
   width: 0%;
   background: linear-gradient(90deg, #00c6ff, #0072ff);
-  border-radius: 12px 0 0 12px;
   transition: width 0.3s ease-in-out;
-  box-shadow: 0 0 10px #00c6ff;
+  box-shadow: 0 0 15px #00c6ff;
 }
 
-
-/* Headers */
-h1, h2 {
-  margin: 10px 0;
-  font-weight: bold;
+/* TITRES */
+h1, h2, h3 {
+  margin: 0.5rem 0;
+  text-shadow: 0 0 5px rgba(0,0,0,0.5);
 }
 
-/* Card container for buttons */
-.card {
-  padding: 2em;
-  display: flex;
-  flex-direction: column;
-  gap: 1em;
-  align-items: center;
-}
-
-/* Buttons */
+/* BOUTONS */
 button {
   background-color: #4caf50;
-  border: none;
   color: white;
-  padding: 0.75em 2em;
+  border: none;
+  padding: 0.75em 1.5em;
   font-size: 1rem;
-  border-radius: 12px;
+  border-radius: 10px;
   cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  margin: 0.25rem;
 }
 
 button:hover {
@@ -67,44 +85,28 @@ button:hover {
 }
 
 button:active {
-  transform: scale(0.98);
   background-color: #3e8e41;
+  transform: scale(0.98);
 }
 
-/* Logo stuff */
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+/* LISTE DES AMÉLIORATIONS */
+.amelioration-zone ul {
+  list-style: none;
+  padding: 0;
 }
 
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+.amelioration-zone li {
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 5px #000;
 }
 
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
-}
-
-/* Info text */
-.read-the-docs {
-  color: #ccc;
-  font-size: 0.9em;
-  margin-top: 2em;
+/* DÉTAILS UPGRADE */
+.amelioration-zone div {
+  margin-top: 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 1rem;
+  border-radius: 10px;
 }
