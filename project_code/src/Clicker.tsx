@@ -1,11 +1,13 @@
 import { useState,useEffect } from 'react'
 import './Clicker.css'
+import ProgressBar from './other/ProgressBar.tsx'
 
 
 export default function Clicker() {
   const [gold, setGold] = useState(0)
   const [gainSecond, setGainSecond] = useState(0)
   const [gainClick, setGainClick] = useState(1)
+  const progress = Math.min((gainSecond / 1000) * 100, 100);
 
   function addGainSecond(gain: number,price: number) {
     if(useGold(price)) {
@@ -38,10 +40,13 @@ export default function Clicker() {
     return () => clearInterval(interval);
 }, [gainSecond]);
 
+
   return (
     <>
-      <div>
+      <div id="myProgress">
+          <div id="myBar"></div>
       </div>
+      <ProgressBar progress={progress} color="bg-blue-500" />
       <h1>Gold : {Math.round(gold)}</h1>
       <h2>Click Gain : {gainClick}</h2>
       <h2>Second Gain : {gainSecond}</h2>
