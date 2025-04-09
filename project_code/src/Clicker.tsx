@@ -2,21 +2,35 @@ import { useState,useEffect } from 'react'
 import './Clicker.css'
 
 export default function Clicker() {
-  const [count, setCount] = useState(0)
-  const [gainSecond, setGainSecond] = useState(5)
+  const [gold, setGold] = useState(0)
+  const [gainSecond, setGainSecond] = useState(0)
   const [gainClick, setGainClick] = useState(1)
 
-  function addGainSecond(gain: number) {
-    setGainSecond(gain+gainSecond)
+  function addGainSecond(gain: number,price: number) {
+    if(useGold(price)) {
+      setGainSecond(gain+gainSecond)
+    }
   }
 
-  function addGainClick(gain: number) {
-    setGainClick(gain+gainClick)
+  function addGainClick(gain: number,price: number) {
+    if(useGold(price)) {
+      setGainClick(gain+gainClick)
+    }
   }
 
+  function useGold(price: number) {
+    if (gold - price >= 0) {
+      setGold((gold) => gold - price);
+      return true;
+    }
+    else {
+      console.log("Not enough gold");
+      return false;
+    }
+  }
   useEffect(() => {
     const interval = setInterval(() => {
-      setCount((count) => count + gainSecond)
+      setGold((gold) => gold + gainSecond)
       console.log(`Click gains set to: ${gainSecond}`)
 
     }, 1000);
@@ -27,18 +41,18 @@ export default function Clicker() {
     <>
       <div>
       </div>
-      <h1>Ducoment : {count}</h1>
+      <h1>Gold : {gold}</h1>
       <h2>Click Gain : {gainClick}</h2>
       <h2>Second Gain : {gainSecond}</h2>
       <div className="card">
-        <button onClick={() => setCount((count) => count + gainClick)}>
+        <button onClick={() => setGold((gold) => gold + gainClick)}>
           DOCUMENT
         </button>
-        <button onClick={() => addGainClick(1)}>
-          Gain Click +1
+        <button onClick={() => addGainClick(1,10)}>
+          Gain Click +1 || Price = 10
         </button>
-        <button onClick={() => addGainSecond(1)}>
-          Gain Second +1
+        <button onClick={() => addGainSecond(1,10)}>
+          Gain Second +1 || Price = 10
         </button>
         
       </div>
