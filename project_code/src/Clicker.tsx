@@ -1,6 +1,7 @@
 import { useState,useEffect } from 'react'
 import './Clicker.css'
 import ProgressBar from './other/ProgressBar.tsx'
+import Amelioration from './amelioration'
 
 
 export default function Clicker() {
@@ -43,6 +44,7 @@ export default function Clicker() {
 
   return (
     <>
+      <Amelioration addGainSecond={addGainSecond} addGainClick={addGainClick}/>
       <div id="myProgress">
           <div id="myBar"></div>
       </div>
