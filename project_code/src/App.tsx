@@ -8,7 +8,7 @@ function App() {
 
   return (
     <>
-      <Amelioration/>
+      <Amelioration gold={0}/>
     </>
   )
 }
