@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 enum Type {
-    select,
+    second,
     click
 }
 
@@ -27,7 +27,7 @@ export default function Amelioration({addGainSecond, addGainClick}: Amelioration
             id: 1,
             name: "Formation Excel",
             cost: 10,
-            description: "Améliore l'efficacité bureautique (+0.1/productivité)",
+            description: "Améliore l'efficacité bureautique (+5/clic)",
             multiplier: 5,
             isPurchased: false,
             type: Type.click
@@ -36,24 +36,24 @@ export default function Amelioration({addGainSecond, addGainClick}: Amelioration
             id: 2,
             name: "Assistant RH",
             cost: 20,
-            description: "Ajoute un assistant pour générer plus (+0.3/productivité)",
+            description: "Ajoute un assistant pour générer plus (+5/sec)",
             multiplier: 5,
             isPurchased: false,
-            type: Type.select
+            type: Type.second
         },
         {
             id: 3,
             name: "Système automatisé",
             cost: 30,
-            description: "Automatise des tâches répétitives (+0.5/productivité)",
+            description: "Automatise des tâches répétitives (+3/sec)",
             multiplier: 3,
             isPurchased: false,
-            type: Type.select
+            type: Type.second
         },
     ]);
     
     
-    const handleSelect = (upgrade: Upgrade) => {
+    const handlesecond = (upgrade: Upgrade) => {
         setSelectedUpgrade(upgrade);
     }
 
@@ -73,11 +73,11 @@ export default function Amelioration({addGainSecond, addGainClick}: Amelioration
 
     return (
         <>
-            <h2>Améliorations</h2>
+            <h2 className="font-bold">Améliorations</h2>
             <ul>
                 {upgrades.map((upgrade) => (
                     <li key={upgrade.id}>
-                        <button onClick={()=>handleSelect(upgrade)}>
+                        <button onClick={()=>handlesecond(upgrade)}>
                             {upgrade.name}
                         </button>
                         
