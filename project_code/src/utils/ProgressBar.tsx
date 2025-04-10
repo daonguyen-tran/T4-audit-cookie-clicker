@@ -11,7 +11,7 @@ export default function ProgressBar({
 }: ProgressBarProps) {
   return (
     <div className="flex justify-center">
-      <p className="text-white ml-3 font-bold">{name} : &nbsp;</p>
+      <p className="text-white ml-3 font-bold">{name}&nbsp;:&nbsp;</p>
 
       <div className="w-3/5 h-7 bg-gray-800 rounded">
         <div

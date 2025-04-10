@@ -13,7 +13,7 @@ interface propsClick {
 
 export default function Clicker({ auto, manuel, gold, getDoc }: propsClick) {
   const [doc, setDoc] = useState(0);
-
+  const [clicked, setClicked] = useState(false);
   useEffect(() => {
     const interval = setInterval(() => {
       setDoc((doc) => doc + auto / 100);
@@ -25,8 +25,16 @@ export default function Clicker({ auto, manuel, gold, getDoc }: propsClick) {
     const interval = setInterval(() => {
       getDoc(doc);
     }, 10);
+    PlaySound("src/assets/sounds/procClickerSE.mp3"); 
+    setClicked(true);
     return () => clearInterval(interval);
   }, [doc]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setClicked(false), 100);
+    return () => clearTimeout(timer);
+  }, [clicked]);
+
 
   return (
     <>
@@ -37,9 +45,11 @@ export default function Clicker({ auto, manuel, gold, getDoc }: propsClick) {
         <h2>Second Gain : {auto}</h2>
 
         <img src="/src/assets/components/procClicker.png" 
-          onClick={(e) => {setDoc((doc) => doc + manuel); PlaySound("src/assets/sounds/procClickerSE.mp3"); }} 
+          onClick={() => setDoc((doc) => doc + manuel)} 
           alt="document"
-          className="cursor-pointer w-80 h-80 transition-transform duration-100 active:scale-110">
+          className={`cursor-pointer w-80 h-80 transition-transform duration-100 active:scale-110 
+            ${clicked ? 'transform scale-110' : ''} 
+            transition-transform duration-300 ease-out`}>
         </img>
       </div>
     </>
