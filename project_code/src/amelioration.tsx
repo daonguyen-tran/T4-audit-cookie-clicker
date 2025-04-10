@@ -8,6 +8,7 @@ enum Type {
 interface AmeliorationProps {
     addGainSecond: (gain: number, price: number) => void;
     addGainClick: (gain: number, price: number) => void;
+    addLog: (message: string) => void;
 }
 
 interface Upgrade {
@@ -20,7 +21,7 @@ interface Upgrade {
     type: Type;
 }
 
-export default function Amelioration({addGainSecond, addGainClick}: AmeliorationProps) {
+export default function Amelioration({addGainSecond, addGainClick,addLog}: AmeliorationProps) {
     const [selectedUpgrade, setSelectedUpgrade] = useState<Upgrade | null>(null);
     const [upgrades, setUpgrades] = useState<Upgrade[]>([
         {
@@ -145,6 +146,11 @@ export default function Amelioration({addGainSecond, addGainClick}: Amelioration
     
     const handleInfo = (upgrade: Upgrade) => {
         setSelectedUpgrade(upgrade);
+        addLog(`Détail de l'amélioration: ${upgrade.name} \n
+                Coût: ${upgrade.cost} \n
+                Description: ${upgrade.description}
+            `);
+
     }
 
     const handleClick = (upgrade: Upgrade) => {
