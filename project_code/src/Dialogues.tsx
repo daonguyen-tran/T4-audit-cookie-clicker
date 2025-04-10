@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-enum Ending {
+export enum Ending {
   success,
   lose,
 }
@@ -85,7 +85,7 @@ export default function Dialogues({ onEnd }: DialoguesProps) {
   useEffect(() => {
     if (jauge == questions.length) {
       setFinished(Ending.lose);
-      onEnd(Ending.lose);
+      //onEnd(Ending.lose);
     }
   }, [jauge, onEnd]);
 
@@ -97,11 +97,9 @@ export default function Dialogues({ onEnd }: DialoguesProps) {
         setCurrentQuestionIndex((prev) => prev + 1);
       } else {
         setFinished(Ending.lose);
-        onEnd(Ending.lose);
       }
     } else {
       setFinished(Ending.success);
-      onEnd(Ending.success);
     }
   };
 
@@ -115,6 +113,7 @@ export default function Dialogues({ onEnd }: DialoguesProps) {
           Grâce à votre coopération avec l'audit, les problèmes pourront être
           résolus. Vous pouvez continuer à jouer.
         </p>
+        <button onClick={() => onEnd(Ending.success)}>Quitter</button>
       </div>
     );
   }
@@ -124,9 +123,18 @@ export default function Dialogues({ onEnd }: DialoguesProps) {
       <div className="bg-red-100 p-6 rounded shadow max-w-xl mx-auto mt-10 border text-red-800">
         <h2 className="text-xl font-bold mb-2">❌ Fin du jeu</h2>
         <p>
-          Vous avez choisi de ne pas coopérer avec l'audit. Un rapport d'alerte
-          a été transmis. Le processus est suspendu.
+          Très bien. Je prends note de votre refus de coopérer. Lorsque les
+          signaux sont ignorés et que les anomalies sont délibérément
+          dissimulées, je suis tenu d’émettre un rapport d’alerte prioritaire
+          auprès du conseil d'administration. Ce n’est pas un simple
+          compte-rendu. C’est ce qu’on appelle un redflag : un signal fort qu’un
+          risque majeur est en train de se développer. Il ne s’agit plus
+          seulement d’un bug. Il s’agit désormais d’un défaut de gouvernance. Ce
+          type de situation peut entraîner une réorganisation du service, une
+          suspension des responsables (licenciement), voire une intervention
+          directe du rectorat.
         </p>
+        <button onClick={() => onEnd(Ending.lose)}>Quitter</button>
       </div>
     );
   }
@@ -151,10 +159,6 @@ export default function Dialogues({ onEnd }: DialoguesProps) {
           {currentQuestion.responses.response2.text}
         </button>
       </div>
-
-      <button onClick={() => onEnd(Ending.lose)}>Quitter</button>
     </div>
   );
 }
-
-export type { Ending };

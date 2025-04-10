@@ -163,12 +163,7 @@ const upgrades: Upgrade[] = [
 export default function Ameliorations({
   addGainSecond,
   addGainClick,
-  addAmelioration,
 }: AmeliorationProps) {
-  const [nbAmelioration, setNbAmelioration] = useState(0);
-  useEffect(() => {
-    addAmelioration(nbAmelioration);
-  }, [nbAmelioration]);
   return (
     <>
       <h2 className="font-bold">Améliorations</h2>
@@ -177,9 +172,6 @@ export default function Ameliorations({
           <Amelioration
             upgrade={upgrade}
             addClick={upgrade.type == Type.click ? addGainClick : addGainSecond}
-            addAmelioration={() => {
-              setNbAmelioration(nbAmelioration + 1);
-            }}
           />
         ))}
       </ul>
