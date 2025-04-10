@@ -1,18 +1,73 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import Amelioration from './amelioration'
-import Clicker from './Clicker'
+import { useEffect, useState } from "react";
+import Clicker from "./Clicker";
+import Bureau from "./Bureau";
+import Ameliorations from "./Ameliorations";
 
-function App() {
-  const [count, setCount] = useState(0)
+
+export default function App() {
+  const [clickAuto, setClickAuto] = useState(0);
+  const [clickManuel, setClickManuel] = useState(1);
+  const [gold, setGold] = useState(0);
+  const [oldDoc, setOldDoc] = useState(0);
+  const [doc, setDoc] = useState(0);
+
+  function addClickAuto(gain: number, price: number) {
+    if (useGold(price)) {
+      setClickAuto(gain + clickAuto);
+    }
+  }
+
+  function addClickManuel(gain: number, price: number) {
+    if (useGold(price)) {
+      setClickManuel(gain + clickManuel);
+    }
+  }
+
+  function useGold(price: number) {
+    console.log("app", gold);
+    if (gold - price >= 0) {
+      setGold(gold - price);
+      return true;
+    } else {
+      console.log("Not enough doc");
+      return false;
+    }
+  }
+
+  useEffect(() => {
+    if (doc - oldDoc >= 10) {
+      setGold(gold + 1 * Math.round((doc - oldDoc) / 10));
+      setOldDoc(doc);
+    }
+  }, [doc]);
 
   return (
     <>
-      
-      <Clicker />
-    </>
-  )
-}
+      <div className="flex flex-rows">
 
-export default App
+        <div className="size-14 grow-3">
+          <Clicker
+            auto={clickAuto}
+            manuel={clickManuel}
+            gold={gold}
+            getDoc={(val) => {
+              setDoc(val);
+            }}
+          />
+        </div>
+        
+        <div id="jauges" className='flex grid grid-col-2 gap-4 size-14 grow-7'>
+          <Bureau />
+        </div>
+
+        <div className="size-14 grow-3">
+          <Ameliorations
+            addGainClick={addClickManuel}
+            addGainSecond={addClickAuto}
+          />
+        </div>
+
+      </div>
+    </>
+  );
+}
