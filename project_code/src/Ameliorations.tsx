@@ -57,14 +57,13 @@ const upgrades: Upgrade[] = [
     isPurchased: 0,
     type: Type.second,
   },
-  /*
   {
     id: 3,
     name: "Système automatisé",
     cost: 300,
     description: "Automatise des tâches répétitives (+3/sec)",
     multiplier: 3,
-    isPurchased: false,
+    isPurchased: 0,
     type: Type.second,
   },
   {
@@ -73,7 +72,7 @@ const upgrades: Upgrade[] = [
     cost: 500,
     description: "Optimise les processus RH (+2/s)",
     multiplier: 2,
-    isPurchased: false,
+    isPurchased: 0,
     type: Type.second,
   },
   {
@@ -82,7 +81,7 @@ const upgrades: Upgrade[] = [
     cost: 750,
     description: "Augmente les recrutements (+3/s)",
     multiplier: 3,
-    isPurchased: false,
+    isPurchased: 0,
     type: Type.second,
   },
   {
@@ -91,7 +90,7 @@ const upgrades: Upgrade[] = [
     cost: 900,
     description: "Boost temporaire de motivation (+2/clic)",
     multiplier: 2,
-    isPurchased: false,
+    isPurchased: 0,
     type: Type.click,
   },
   {
@@ -100,7 +99,7 @@ const upgrades: Upgrade[] = [
     cost: 1200,
     description: "Les employés sont plus efficaces (+4/s)",
     multiplier: 4,
-    isPurchased: false,
+    isPurchased: 0,
     type: Type.second,
   },
   {
@@ -109,7 +108,7 @@ const upgrades: Upgrade[] = [
     cost: 1500,
     description: "Le café booste la productivité (+3/clic)",
     multiplier: 3,
-    isPurchased: false,
+    isPurchased: 0,
     type: Type.click,
   },
   {
@@ -118,7 +117,7 @@ const upgrades: Upgrade[] = [
     cost: 1800,
     description: "Des formations régulières (+5/s)",
     multiplier: 5,
-    isPurchased: false,
+    isPurchased: 0,
     type: Type.second,
   },
   {
@@ -127,7 +126,7 @@ const upgrades: Upgrade[] = [
     cost: 2200,
     description: "Bonheur au travail = efficacité (+4/clic)",
     multiplier: 4,
-    isPurchased: false,
+    isPurchased: 0,
     type: Type.click,
   },
   {
@@ -136,7 +135,7 @@ const upgrades: Upgrade[] = [
     cost: 3000,
     description: "Améliorations constantes des process (+7/s)",
     multiplier: 7,
-    isPurchased: false,
+    isPurchased: 0,
     type: Type.second,
   },
   {
@@ -146,7 +145,7 @@ const upgrades: Upgrade[] = [
     description:
       "Les gens cliquent plus vite dans des open spaces modernes (+6/clic)",
     multiplier: 6,
-    isPurchased: false,
+    isPurchased: 0,
     type: Type.click,
   },
   {
@@ -155,16 +154,16 @@ const upgrades: Upgrade[] = [
     cost: 5000,
     description: "Moins de fatigue, plus d'efficacité (+10/s)",
     multiplier: 10,
-    isPurchased: false,
+    isPurchased: 0,
     type: Type.second,
   },
-  */
 ];
 
 export default function Ameliorations({
   addGainSecond,
   addGainClick,
 }: AmeliorationProps) {
+  const [selectedUpgrade, setSelectedUpgrade] = useState<Upgrade | null>(null);
   return (
     <>
       <h2 className="font-bold">Améliorations</h2>
@@ -176,6 +175,15 @@ export default function Ameliorations({
           />
         ))}
       </ul>
+
+      {selectedUpgrade && (
+        <div>
+          <h3>Détail de l'amélioration</h3>
+          <p>Coût : {selectedUpgrade.cost}</p>
+          <p><strong>{selectedUpgrade.name}</strong></p>
+          <p>{selectedUpgrade.description}</p>
+        </div>
+      )}
     </>
   );
 }

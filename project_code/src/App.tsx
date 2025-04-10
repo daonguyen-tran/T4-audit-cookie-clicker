@@ -31,7 +31,7 @@ export default function App() {
 
   function addLog(message: string) {
     const time = new Date().toLocaleTimeString();
-    setLogs((prevLogs) => [`[${time}] ${message}`, ...prevLogs.slice(0, 40)]);
+    setLogs((prevLogs) => [`[${time}] ${message}`, ...prevLogs.slice(0, 5)]);
   }
 
   function useGold(price: number) {
@@ -67,10 +67,10 @@ export default function App() {
         </div>
         
         <div id="jauges" className='flex grid grid-col-2 gap-4 size-14 grow-7'>
-          <Bureau />
+          <Bureau addLog={addLog} logs={logs}/>
         </div>
 
-        <div className="size-14 grow-3 m-13">
+        <div className="size-14 grow-3 m-13 h-[600px] overflow-y-auto">
           <Ameliorations
             addGainClick={addClickManuel}
             addGainSecond={addClickAuto}
