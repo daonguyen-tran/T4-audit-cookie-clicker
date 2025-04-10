@@ -9,65 +9,14 @@ body {
   overflow-x: hidden;
 }
 
-/* CONTAINER PRINCIPAL */
-.clicker {
-  display: flex;
-  flex-direction: row; /* les enfants seront alignés horizontalement */
-  gap: 2rem;
-  padding: 2rem;
-  max-width: 1200px;
-  margin: auto;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-
-#sectionLeft {
-  flex: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
+/* ZONE D'AMÉLIORATION */
+.amelioration-zone {
   background-color: rgba(255, 255, 255, 0.05);
   padding: 2rem;
-  border-radius: 20px;
-  min-height:620px;
-  box-shadow: 0 0 20px rgba(97, 218, 251, 0.2);
-}
-
-#sectionMiddle {
-  flex: 1;
-  background-color: #1f1f2e;
-  color: #ccc;
-  padding: 1em;
-  border-radius: 12px;
-  min-height: 620px;
-  overflow-y: auto;
-  box-shadow: inset 0 0 10px #000;
-}
-
-#sectionRight {
-  flex: 1;
-  background-color: rgba(255, 255, 255, 0.05);
-  padding: 10rem;
   border-radius: 20px;
   box-shadow: 0 0 20px rgba(251, 218, 97, 0.2);
-  min-height:620px;
   max-height: 90vh;
   overflow-y: auto;
-}
-
-.log-box {
-  font-family: monospace;
-  font-size: 0.9em;
-  text-align: left;
-  max-height: 300px;
-  overflow-y: auto;
-  padding-right: 5px;
-}
-
-.log-entry {
-  margin: 2px 0;
-  color: #aaf;
 }
 
 /* BARRE DE PROGRESSION */

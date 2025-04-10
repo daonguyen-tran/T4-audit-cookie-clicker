@@ -111,7 +111,7 @@ export default function Dialogues({ onEnd }: DialoguesProps) {
     const currentQuestion = questions[currentQuestionIndex];
 
     return (
-        <div className="bg-white p-6 rounded shadow max-w-xl mx-auto mt-10 border">
+        <div className=" p-6 rounded shadow max-w-xl mx-auto mt-10 border">
             <p className="text-lg mb-4">{currentQuestion.text}</p>
             <div className="space-y-2">
                 <button
