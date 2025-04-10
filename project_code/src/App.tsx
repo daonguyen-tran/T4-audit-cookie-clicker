@@ -9,6 +9,7 @@ export default function App() {
   const [gold, setGold] = useState(0);
   const [oldDoc, setOldDoc] = useState(0);
   const [doc, setDoc] = useState(0);
+  const [createGold, setCreateGold] = useState(10);
   const [nbAmelioration, setNbAmelioration] = useState(0);
   const [logs, setLogs] = useState<string[]>([]);
 
@@ -30,6 +31,11 @@ export default function App() {
     const time = new Date().toLocaleTimeString();
     setLogs((prevLogs) => [`[${time}] ${message}`, ...prevLogs.slice(0, 5)]);
   }
+  function addLogDys(message: string) {
+    const time = new Date().toLocaleTimeString();
+    setLogs((prevLogs) => [`[${time}] ${message}`, ...prevLogs.slice(0.5)]);
+    setCreateGold(createGold + 5);
+  }
 
   function useGold(price: number) {
     console.log("app", gold);
@@ -41,10 +47,9 @@ export default function App() {
       return false;
     }
   }
-
   useEffect(() => {
-    if (doc - oldDoc >= 10) {
-      setGold(gold + 1 * Math.round((doc - oldDoc) / 10));
+    if (doc - oldDoc >= createGold) {
+      setGold(gold + 1 * Math.round((doc - oldDoc) / createGold));
       setOldDoc(doc);
     }
   }, [doc]);
@@ -62,7 +67,12 @@ export default function App() {
         />
       </div>
       <div id="jauges" className="flex grid-col-2 gap-4 size-14 grow-7">
-        <Bureau prod={gold} dys={nbAmelioration} logs={logs} />
+        <Bureau
+          prod={gold}
+          dys={nbAmelioration}
+          logs={logs}
+          logAddDys={addLogDys}
+        />
       </div>
 
       <div className="size-14 grow-3 m-13 h-[600px] overflow-y-auto">
