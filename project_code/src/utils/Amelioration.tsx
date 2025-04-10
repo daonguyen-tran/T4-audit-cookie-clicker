@@ -1,12 +1,17 @@
 import { useEffect, useState } from "react";
-import { Upgrade, Type } from "../Ameliorations";
+import { Upgrade } from "../Ameliorations";
 
 interface AmeliorationProps {
   upgrade: Upgrade;
   addClick: (gain: number, price: number) => void;
+  addAmelioration: () => void;
 }
 
-export function Amelioration({ upgrade, addClick }: AmeliorationProps) {
+export function Amelioration({
+  upgrade,
+  addClick,
+  addAmelioration,
+}: AmeliorationProps) {
   const [selectedUpgrade, setSelectedUpgrade] = useState<boolean>(false);
 
   const handleInfo = () => {
@@ -15,6 +20,7 @@ export function Amelioration({ upgrade, addClick }: AmeliorationProps) {
 
   const handleClick = (upgrade: Upgrade) => {
     addClick(upgrade.multiplier, upgrade.cost);
+    addAmelioration();
     console.log("Acheté");
     upgrade.isPurchased++;
   };

@@ -3,13 +3,13 @@ import Clicker from "./Clicker";
 import Bureau from "./Bureau";
 import Ameliorations from "./Ameliorations";
 
-
 export default function App() {
   const [clickAuto, setClickAuto] = useState(0);
   const [clickManuel, setClickManuel] = useState(1);
   const [gold, setGold] = useState(0);
   const [oldDoc, setOldDoc] = useState(0);
   const [doc, setDoc] = useState(0);
+  const [nbAmelioration, setNbAmelioration] = useState(0);
 
   function addClickAuto(gain: number, price: number) {
     if (useGold(price)) {
@@ -44,7 +44,6 @@ export default function App() {
   return (
     <>
       <div className="flex flex-rows">
-
         <div className="size-14 grow-3 m-13">
           <Clicker
             auto={clickAuto}
@@ -55,18 +54,20 @@ export default function App() {
             }}
           />
         </div>
-        
-        <div id="jauges" className='flex grid grid-col-2 gap-4 size-14 grow-7'>
-          <Bureau />
+
+        <div id="jauges" className="flex grid grid-col-2 gap-4 size-14 grow-7">
+          <Bureau prod={gold} dys={nbAmelioration} />
         </div>
 
         <div className="size-14 grow-3 m-13">
           <Ameliorations
             addGainClick={addClickManuel}
             addGainSecond={addClickAuto}
+            addAmelioration={(val) => {
+              setNbAmelioration(val);
+            }}
           />
         </div>
-
       </div>
     </>
   );

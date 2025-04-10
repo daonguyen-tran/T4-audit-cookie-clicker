@@ -9,6 +9,7 @@ export enum Type {
 interface AmeliorationProps {
   addGainSecond: (gain: number, price: number) => void;
   addGainClick: (gain: number, price: number) => void;
+  addAmelioration: (val: number) => void;
 }
 
 export interface Upgrade {
@@ -164,7 +165,13 @@ const upgrades: Upgrade[] = [
 export default function Ameliorations({
   addGainSecond,
   addGainClick,
+  addAmelioration,
 }: AmeliorationProps) {
+  let [nbAmelioration, setNbAmelioration] = useState(0);
+  useEffect(() => {
+    addAmelioration(nbAmelioration);
+  }, [nbAmelioration]);
+
   return (
     <>
       <h2 className="font-bold">Améliorations</h2>
@@ -173,6 +180,9 @@ export default function Ameliorations({
           <Amelioration
             upgrade={upgrade}
             addClick={upgrade.type == Type.click ? addGainClick : addGainSecond}
+            addAmelioration={() => {
+              setNbAmelioration(nbAmelioration + 1);
+            }}
           />
         ))}
       </ul>

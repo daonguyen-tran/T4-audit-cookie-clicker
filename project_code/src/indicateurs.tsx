@@ -1,14 +1,27 @@
-import ProgressBar from './utils/ProgressBar.tsx'
+import ProgressBar from "./utils/ProgressBar.tsx";
 
-
-interface IndicateursProps{
-  progress: number;
+interface IndicateursProps {
+  progressProd: number;
+  progressDys: number;
 }
 
-export default function Indicateurs({progress}: IndicateursProps) {
-  return <>
-        <ProgressBar progress={progress} color="bg-blue-500" />
+export default function Indicateurs({
+  progressProd,
+  progressDys,
+}: IndicateursProps) {
+  return (
+    <>
+      <ProgressBar
+        progress={progressProd}
+        color="bg-blue-500"
+        name="Production"
+      />
 
-        <ProgressBar progress={progress} color="bg-red-500" />
-  </>;
+      <ProgressBar
+        progress={progressDys}
+        color="bg-red-500"
+        name="Dysfonctionnement"
+      />
+    </>
+  );
 }
