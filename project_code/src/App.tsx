@@ -12,6 +12,7 @@ export default function App() {
   const [createGold, setCreateGold] = useState(10);
   const [nbAmelioration, setNbAmelioration] = useState(0);
   const [logs, setLogs] = useState<string[]>([]);
+  const [dysReduce, setDysReduce] = useState(0);
 
   function addClickAuto(gain: number, price: number) {
     if (useGold(price)) {
@@ -63,11 +64,11 @@ export default function App() {
   }, [doc]);
 
   useEffect(() => {
-    if (nbAmelioration >= 20) {
+    if (nbAmelioration >= 20 + dysReduce) {
       addLogDys(
         "Votre seuil de dysfonctionnement a atteind le maximum acceptable votre service s'auto détruira dans 4 secondes"
       );
-      setTimeout(() => window.location.reload(), 4000);
+      setTimeout(() => window.location.reload(), 6000);
     }
   }, [nbAmelioration]);
 
@@ -90,6 +91,9 @@ export default function App() {
           logs={logs}
           logAddDys={addLogDys}
           resetGold={resetGold}
+          getReduce={(val) => {
+            setDysReduce(val);
+          }}
         />
       </div>
 

@@ -1,6 +1,6 @@
-import { useState,useEffect } from 'react'
-import './Clicker.css'
-import PlaySound from './Playsound.tsx'
+import { useState, useEffect } from "react";
+import "./Clicker.css";
+import PlaySound from "./Playsound.tsx";
 
 interface propsClick {
   auto: number;
@@ -14,8 +14,8 @@ export default function Clicker({ auto, manuel, gold, getDoc }: propsClick) {
   const [clicked, setClicked] = useState(false);
   useEffect(() => {
     const interval = setInterval(() => {
-      setDoc((doc) => doc + auto / 100);
-    }, 100);
+      setDoc((doc) => doc + auto);
+    }, 1000);
     return () => clearInterval(interval);
   }, [auto]);
 
@@ -43,18 +43,15 @@ export default function Clicker({ auto, manuel, gold, getDoc }: propsClick) {
         <h2>Click Gain : {manuel}</h2>
         <h2>Second Gain : {auto}</h2>
 
-        <img src="/src/assets/components/procClicker.png" 
-          onClick={() => setDoc((doc) => doc + manuel)} 
+        <img
+          src="/src/assets/components/procClicker.png"
+          onClick={() => setDoc((doc) => doc + manuel)}
           alt="document"
           className={`cursor-pointer w-80 h-80 transition-transform duration-100 active:scale-110 
-            ${clicked ? 'transform scale-110' : ''} 
-            transition-transform duration-300 ease-out`}>
-        </img>
-
+            ${clicked ? "transform scale-110" : ""} 
+            transition-transform duration-300 ease-out`}
+        ></img>
       </div>
     </>
   );
 }
-
-
-

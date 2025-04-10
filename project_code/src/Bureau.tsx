@@ -9,6 +9,7 @@ interface propsBureau {
   logs: string[];
   logAddDys: (message: string) => void;
   resetGold: () => void;
+  getReduce: (val: number) => void;
 }
 
 export default function Bureau({
@@ -17,6 +18,7 @@ export default function Bureau({
   logs,
   logAddDys,
   resetGold,
+  getReduce,
 }: propsBureau) {
   const [isDialog, setIsDialog] = useState(false);
   const [dysReduce, setDysReduce] = useState(0);
@@ -38,7 +40,11 @@ export default function Bureau({
 
   function onEnd(ending: Ending) {
     if (ending == Ending.success) {
+      getReduce(dysReduce + 5);
       setDysReduce(dysReduce + 5);
+      logAddDys(
+        "Les dysfonctionnements de votre service ont diminués voir disparus mais votre production s'est arrêté"
+      );
       resetGold();
     }
     setIsDialog(false);

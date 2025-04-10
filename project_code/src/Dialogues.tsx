@@ -30,7 +30,6 @@ export default function Dialogues({ onEnd }: DialoguesProps) {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [jauge, setJauge] = useState(0);
   const [finished, setFinished] = useState<null | Ending>(null);
-
   const [questions, setQuestions] = useState<Question[]>([
     {
       id: 1,
