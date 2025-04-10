@@ -1,4 +1,5 @@
 import React from 'react';
+import Dialogues from './Dialogues';
 
 interface BureauProps {
   logs: string[];
@@ -6,6 +7,11 @@ interface BureauProps {
 }
 
 const Bureau: React.FC<BureauProps> = ({ logs, addLog }) => {
+
+  function onEnd() {
+
+  }
+  
   return (
     <>
       <h1>Bureau</h1>
@@ -19,6 +25,10 @@ const Bureau: React.FC<BureauProps> = ({ logs, addLog }) => {
             </div>
           ))
         )}
+      </div>
+
+      <div>
+        <Dialogues onEnd={onEnd}/>
       </div>
     </>
   );

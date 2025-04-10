@@ -8,13 +8,9 @@ import Dialogues from './Dialogues'
 function App() {
   const [count, setCount] = useState(0)
 
-  function onEnd() {
-
-  }
-
   return (
     <>
-      <Dialogues onEnd={onEnd}/>
+      <Clicker/>
     </>
   )
 }

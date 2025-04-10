@@ -128,6 +128,10 @@ export default function Dialogues({ onEnd }: DialoguesProps) {
                     {currentQuestion.responses.response2.text}
                 </button>
             </div>
+
+            <button>
+                Quitter
+            </button>
         </div>
     );
 }
