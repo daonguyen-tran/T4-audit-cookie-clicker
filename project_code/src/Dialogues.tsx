@@ -25,61 +25,60 @@ interface Response {
 interface DialoguesProps {
   onEnd: (result: Ending) => void;
 }
-
+const questions: Question[] = [
+  {
+    id: 1,
+    text: "Bonjour. Je suis Jake TYRAAAA et je suis ici pour analyser le fonctionnement du service RH. Avez-vous constaté des ralentissements ou dysfonctionnements ces dernières semaines ?",
+    responses: {
+      reponse1: { id: 1, text: "Non, tout roule.", flag: true },
+      response2: { id: 2, text: "Il y a eu des soucis, mais…", flag: false },
+    },
+  },
+  {
+    id: 2,
+    text: "C’est curieux, nos données montrent des retards inhabituels. Êtes-vous sûr ?",
+    responses: {
+      reponse1: { id: 3, text: "Je vous dis que tout va bien", flag: true },
+      response2: { id: 4, text: "Je ne peux pas en parler.", flag: true },
+    },
+  },
+  {
+    id: 3,
+    text: "Je comprends. Mais je vous rappelle que je ne suis pas là pour juger, ni pour incriminer. L’audit interne n’appartient pas à votre direction. Je travaille pour l’université, pas pour votre supérieur.",
+    responses: {
+      reponse1: {
+        id: 5,
+        text: "Ce n’est pas si grave. On a géré.",
+        flag: true,
+      },
+      response2: {
+        id: 6,
+        text: "Il y a eu un bug. Mais j’ai reçu l’ordre de ne rien faire.",
+        flag: false,
+      },
+    },
+  },
+  {
+    id: 4,
+    text: "Merci de me dire cela. Vous savez, cacher un dysfonctionnement peut sembler plus simple… Mais quand on produit beaucoup avec un système fragile, le risque devient systémique. Un jour ou l’autre, le bug éclate… et tout s’écroule.",
+    responses: {
+      reponse1: {
+        id: 7,
+        text: "Je comprends… mais je ne veux pas perdre mon poste.",
+        flag: true,
+      },
+      response2: {
+        id: 8,
+        text: "Je vois ce que vous voulez dire.",
+        flag: false,
+      },
+    },
+  },
+];
 export default function Dialogues({ onEnd }: DialoguesProps) {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [jauge, setJauge] = useState(0);
   const [finished, setFinished] = useState<null | Ending>(null);
-  const [questions, setQuestions] = useState<Question[]>([
-    {
-      id: 1,
-      text: "Bonjour. Je suis Jake TYRAAAA et je suis ici pour analyser le fonctionnement du service RH. Avez-vous constaté des ralentissements ou dysfonctionnements ces dernières semaines ?",
-      responses: {
-        reponse1: { id: 1, text: "Non, tout roule.", flag: true },
-        response2: { id: 2, text: "Il y a eu des soucis, mais…", flag: false },
-      },
-    },
-    {
-      id: 2,
-      text: "C’est curieux, nos données montrent des retards inhabituels. Êtes-vous sûr ?",
-      responses: {
-        reponse1: { id: 3, text: "Je vous dis que tout va bien", flag: true },
-        response2: { id: 4, text: "Je ne peux pas en parler.", flag: true },
-      },
-    },
-    {
-      id: 3,
-      text: "Je comprends. Mais je vous rappelle que je ne suis pas là pour juger, ni pour incriminer. L’audit interne n’appartient pas à votre direction. Je travaille pour l’université, pas pour votre supérieur.",
-      responses: {
-        reponse1: {
-          id: 5,
-          text: "Ce n’est pas si grave. On a géré.",
-          flag: true,
-        },
-        response2: {
-          id: 6,
-          text: "Il y a eu un bug. Mais j’ai reçu l’ordre de ne rien faire.",
-          flag: false,
-        },
-      },
-    },
-    {
-      id: 4,
-      text: "Merci de me dire cela. Vous savez, cacher un dysfonctionnement peut sembler plus simple… Mais quand on produit beaucoup avec un système fragile, le risque devient systémique. Un jour ou l’autre, le bug éclate… et tout s’écroule.",
-      responses: {
-        reponse1: {
-          id: 7,
-          text: "Je comprends… mais je ne veux pas perdre mon poste.",
-          flag: true,
-        },
-        response2: {
-          id: 8,
-          text: "Je vois ce que vous voulez dire.",
-          flag: false,
-        },
-      },
-    },
-  ]);
 
   useEffect(() => {
     if (jauge == questions.length) {

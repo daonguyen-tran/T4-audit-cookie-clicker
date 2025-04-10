@@ -13,7 +13,7 @@
 
 ## Présentation du projet
 
-Documents Administratifs Clicker (DAC) est un jeu incrémetal où vous incarnez un chef de service responsable de la production de documents administratifs. Mais des dysfonctionnements apparaîtront sur votre chemin.
+Documents Administratifs Clicker (DAC) est un jeu incrémetal où vous incarnez un chef de service responsable de la production de documents administratifs, mais des dysfonctionnements apparaîtront sur votre chemin.
 
 ### Captures d'écran
 
@@ -128,6 +128,7 @@ Le prototype a été fait à l'aide de React, TypeScript et Tailwind.
 - Ajouter d'autres types de dysfonctionnements
 - Une jauge de résistance au dysfonctionnements
 - Ajouter des personnels à gérer, une amélioration peut-être embaucher du personnel et nos choix vis à vis de l'auditeur auront des conséquences sur la vie de ces personnes
+- Ajouter une amélioration qui améliore automatiquement d'autres améliorations, mais risque d'erreurs donc de dysfonctionnements mais gain en productivité
 
 #### Equilibrage
 

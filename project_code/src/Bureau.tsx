@@ -1,6 +1,6 @@
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Dialogues from "./Dialogues";
-import Indicateurs from "./indicateurs";
+import Indicateurs from "./Indicateurs";
 import { Ending } from "./Dialogues";
 
 interface propsBureau {
@@ -29,7 +29,7 @@ export default function Bureau({
   const progressDys = dys - dysReduce > 0 ? dys - dysReduce : 0;
 
   useEffect(() => {
-    if (dys % 5 == 4) setIsDialog(true);
+    if (dys % 7 == 6) setIsDialog(true);
   }, [dys]);
 
   useEffect(() => {
