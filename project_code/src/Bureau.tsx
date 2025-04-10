@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Dialogues from "./Dialogues";
 import Indicateurs from "./indicateurs";
+import { Ending } from "./Dialogues";
 
 interface propsBureau {
   prod: number;
@@ -10,6 +11,7 @@ interface propsBureau {
 
 export default function Bureau({ prod, dys, logs }: propsBureau) {
   const [isDialog, setIsDialog] = useState(false);
+  
   const progressProd =
     (Math.log(1 + Math.log(prod ** 2 + 1)) /
       (1 + Math.log(1 + Math.log(prod ** 2 + 1)))) *
@@ -20,8 +22,15 @@ export default function Bureau({ prod, dys, logs }: propsBureau) {
     if (dys == 3) setIsDialog(true);
   }, [dys]);
 
-  function onEnd() {
-    setIsDialog(false);
+  function onEnd(result: Ending) {
+    //setIsDialog(false);
+    if (result == Ending.lose) {
+      // Recharge la page pour bloquer le jeu ou repartir de zéro
+      window.location.reload();
+    } else {
+      // Le joueur a bien répondu, on ferme juste la boîte de dialogue
+      setIsDialog(false);
+    }
   }
 
   return (
