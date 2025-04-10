@@ -6,6 +6,8 @@ interface ProgressBarProps {
   export default function ProgressBar({ progress, color }: ProgressBarProps) {
     return (
       <div className="flex justify-center">
+        
+        <p className="text-white ml-3 font-bold">{progress.toFixed(2)}%</p>
 
         <div className="w-3/5 h-7 bg-gray-800 rounded">
           <div

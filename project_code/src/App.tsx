@@ -60,7 +60,7 @@ export default function App() {
           <Bureau />
         </div>
 
-        <div className="size-14 grow-3 m-13">
+        <div className="size-14 grow-3 m-13 h-[600px] overflow-y-auto">
           <Ameliorations
             addGainClick={addClickManuel}
             addGainSecond={addClickAuto}
