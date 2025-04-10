@@ -12,7 +12,6 @@ interface propsClick {
 export default function Clicker({ auto, manuel, gold, getDoc }: propsClick) {
   const [doc, setDoc] = useState(0);
   const [clicked, setClicked] = useState(false);
-
   useEffect(() => {
     const interval = setInterval(() => {
       setDoc((doc) => doc + auto / 100);

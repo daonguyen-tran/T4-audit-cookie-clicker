@@ -1,8 +1,7 @@
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import Clicker from "./Clicker";
 import Bureau from "./Bureau";
 import Ameliorations from "./Ameliorations";
-
 
 export default function App() {
   const [clickAuto, setClickAuto] = useState(0);
@@ -10,17 +9,26 @@ export default function App() {
   const [gold, setGold] = useState(0);
   const [oldDoc, setOldDoc] = useState(0);
   const [doc, setDoc] = useState(0);
+  const [nbAmelioration, setNbAmelioration] = useState(0);
+  const [logs, setLogs] = useState<string[]>([]);
 
   function addClickAuto(gain: number, price: number) {
     if (useGold(price)) {
       setClickAuto(gain + clickAuto);
+      addLog(`Upgrade: +${gain} Passive Gain (Cost: ${price})`);
     }
   }
 
   function addClickManuel(gain: number, price: number) {
     if (useGold(price)) {
       setClickManuel(gain + clickManuel);
+      addLog(`Upgrade: +${gain} Click Gain (Cost: ${price})`);
     }
+  }
+
+  function addLog(message: string) {
+    const time = new Date().toLocaleTimeString();
+    setLogs((prevLogs) => [`[${time}] ${message}`, ...prevLogs.slice(0, 5)]);
   }
 
   function useGold(price: number) {
@@ -42,32 +50,30 @@ export default function App() {
   }, [doc]);
 
   return (
-    <>
-      <div className="flex flex-rows">
-
-        <div className="size-14 grow-3 m-13">
-          <Clicker
-            auto={clickAuto}
-            manuel={clickManuel}
-            gold={gold}
-            getDoc={(val) => {
-              setDoc(val);
-            }}
-          />
-        </div>
-        
-        <div id="jauges" className='flex grid grid-col-2 gap-4 size-14 grow-7'>
-          <Bureau />
-        </div>
-
-        <div className="size-14 grow-3 m-13 h-[600px] overflow-y-auto">
-          <Ameliorations
-            addGainClick={addClickManuel}
-            addGainSecond={addClickAuto}
-          />
-        </div>
-
+    <div className="flex flex-rows">
+      <div className="size-14 grow-3 m-13">
+        <Clicker
+          auto={clickAuto}
+          manuel={clickManuel}
+          gold={gold}
+          getDoc={(val) => {
+            setDoc(val);
+          }}
+        />
       </div>
-    </>
+      <div id="jauges" className="size-14 grow-7">
+        <Bureau prod={gold} dys={nbAmelioration} logs={logs} />
+      </div>
+
+      <div className="size-14 grow-3 m-13 h-[600px] overflow-y-auto">
+        <Ameliorations
+          addGainClick={addClickManuel}
+          addGainSecond={addClickAuto}
+          addAmelioration={(val) => {
+            setNbAmelioration(val);
+          }}
+        />
+      </div>
+    </div>
   );
 }
