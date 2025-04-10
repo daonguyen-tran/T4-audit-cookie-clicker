@@ -45,7 +45,7 @@ export default function App() {
     <>
       <div className="flex flex-rows">
 
-        <div className="size-14 grow-3">
+        <div className="size-14 grow-3 m-13">
           <Clicker
             auto={clickAuto}
             manuel={clickManuel}
@@ -60,7 +60,7 @@ export default function App() {
           <Bureau />
         </div>
 
-        <div className="size-14 grow-3">
+        <div className="size-14 grow-3 m-13">
           <Ameliorations
             addGainClick={addClickManuel}
             addGainSecond={addClickAuto}
