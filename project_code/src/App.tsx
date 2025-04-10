@@ -108,11 +108,7 @@ export default function App() {
     Et oui ! Dans notre jeu un paramètre inhabituel intervient, le joueur devra en parallèle de la gestion de son processus de création, le clicker, gérer les dysfonctionnements qui apparaîtront avec les améliorations. Plus il a d'améliorations plus il aura de dysfonctionnements.
     </>,
     <>
-    <h3 className="font-bold text-[20px]">[TUTORIEL p. 3/4] Les dysfonctionnements ?</h3>
-    Et oui ! Dans notre jeu un paramètre inhabituel intervient, le joueur devra en parallèle de la gestion de son processus de création, le clicker, gérer les dysfonctionnements qui apparaîtront avec les améliorations. Plus il a d'améliorations plus il aura de dysfonctionnements.
-    </>,
-    <>
-    <h3 className="font-bold text-[20px]">[TUTORIEL p. 4/4] Vos prises de décisions possibles ?  :</h3>
+    <h3 className="font-bold text-[20px]">[TUTORIEL p. 4/4] Vos prises de décisions possibles ?</h3>
     Pour régler ces dysfonctionnements il faudra attendre qu'un auditeur interne se présente à nous. Il est possible de lui dire la vérité, il pourra alors nous aider à régler les dysfonctionnements mais cela arrêtera la production. Pour maintenir la production il est possible de lui mentir et de cacher les dysfonctionnements.
     </>,
     <>
@@ -155,7 +151,7 @@ export default function App() {
         />
       </div>
 
-      {indicationText < 11 && (
+      {indicationText < 10 && (
         <div className="fixed inset-0 bg-[rgba(0,0,0,0.70)] flex items-center justify-center z-50">
           <div className="bg-white text-black rounded-xl p-6 shadow-lg w-[600px] max-w-[90%]">
             <p className="mb-4 text-center">{indications[indicationText-1]}</p>
