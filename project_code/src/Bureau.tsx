@@ -7,9 +7,10 @@ interface propsBureau {
   prod: number;
   dys: number;
   logs: string[];
+  logAddDys: (message: string) => void;
 }
 
-export default function Bureau({ prod, dys, logs }: propsBureau) {
+export default function Bureau({ prod, dys, logs, logAddDys }: propsBureau) {
   const [isDialog, setIsDialog] = useState(false);
   
   const progressProd =
@@ -19,7 +20,13 @@ export default function Bureau({ prod, dys, logs }: propsBureau) {
   const progressDys = dys;
 
   useEffect(() => {
-    if (dys == 3) setIsDialog(true);
+    if (dys % 5 == 4) setIsDialog(true);
+  }, [dys]);
+
+  useEffect(() => {
+    if (dys % 3 == 2) {
+      logAddDys("Dysfonctionnement votre production est moindre");
+    }
   }, [dys]);
 
   function onEnd(result: Ending) {
