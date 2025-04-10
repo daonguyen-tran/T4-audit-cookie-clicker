@@ -1,21 +1,30 @@
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 import Dialogues from "./Dialogues";
 import Indicateurs from "./indicateurs";
+import { Ending } from "./Dialogues";
 
 interface propsBureau {
   prod: number;
   dys: number;
   logs: string[];
   logAddDys: (message: string) => void;
+  resetGold: () => void;
 }
 
-export default function Bureau({ prod, dys, logs, logAddDys }: propsBureau) {
+export default function Bureau({
+  prod,
+  dys,
+  logs,
+  logAddDys,
+  resetGold,
+}: propsBureau) {
   const [isDialog, setIsDialog] = useState(false);
+  const [dysReduce, setDysReduce] = useState(0);
   const progressProd =
     (Math.log(1 + Math.log(prod ** 2 + 1)) /
       (1 + Math.log(1 + Math.log(prod ** 2 + 1)))) *
     100;
-  const progressDys = dys;
+  const progressDys = dys - dysReduce > 0 ? dys - dysReduce : 0;
 
   useEffect(() => {
     if (dys % 5 == 4) setIsDialog(true);
@@ -27,7 +36,11 @@ export default function Bureau({ prod, dys, logs, logAddDys }: propsBureau) {
     }
   }, [dys]);
 
-  function onEnd() {
+  function onEnd(ending: Ending) {
+    if (ending == Ending.success) {
+      setDysReduce(dysReduce + 5);
+      resetGold();
+    }
     setIsDialog(false);
   }
 

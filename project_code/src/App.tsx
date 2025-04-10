@@ -16,6 +16,7 @@ export default function App() {
   function addClickAuto(gain: number, price: number) {
     if (useGold(price)) {
       setClickAuto(gain + clickAuto);
+      setNbAmelioration(nbAmelioration + 1);
       addLog(`Upgrade: +${gain} Passive Gain (Cost: ${price})`);
     }
   }
@@ -23,6 +24,7 @@ export default function App() {
   function addClickManuel(gain: number, price: number) {
     if (useGold(price)) {
       setClickManuel(gain + clickManuel);
+      setNbAmelioration(nbAmelioration + 1);
       addLog(`Upgrade: +${gain} Click Gain (Cost: ${price})`);
     }
   }
@@ -47,12 +49,27 @@ export default function App() {
       return false;
     }
   }
+
+  function resetGold() {
+    setGold(0);
+    setClickAuto(0);
+  }
+
   useEffect(() => {
     if (doc - oldDoc >= createGold) {
       setGold(gold + 1 * Math.round((doc - oldDoc) / createGold));
       setOldDoc(doc);
     }
   }, [doc]);
+
+  useEffect(() => {
+    if (nbAmelioration >= 20) {
+      addLogDys(
+        "Votre seuil de dysfonctionnement a atteind le maximum acceptable votre service s'auto détruira dans 4 secondes"
+      );
+      setTimeout(() => window.location.reload(), 4000);
+    }
+  }, [nbAmelioration]);
 
   return (
     <div className="flex flex-rows">
@@ -72,6 +89,7 @@ export default function App() {
           dys={nbAmelioration}
           logs={logs}
           logAddDys={addLogDys}
+          resetGold={resetGold}
         />
       </div>
 

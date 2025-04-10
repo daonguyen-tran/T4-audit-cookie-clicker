@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-enum Ending {
+export enum Ending {
   success,
   lose,
 }
@@ -156,5 +156,3 @@ export default function Dialogues({ onEnd }: DialoguesProps) {
     </div>
   );
 }
-
-export type { Ending };
