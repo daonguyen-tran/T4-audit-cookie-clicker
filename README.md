@@ -3,9 +3,13 @@
 - Nom du groupe : 「 CHINTOK HENSHIN 」
 - Membres du groupe : Michel BUI, Arno PAUMIER, Daonguyen TRAN, Yang VALLEE
 - Liens vers les évaluations T4 :
-  - lien 1
-  - lien 2
-  - ...
+  - [evaluation-Bilal_Ahadra.md](/evaluations/evaluation-Bilal_Ahadra.md)
+  - [evaluation-Ivanoe_Megnin-Preiss.md](/evaluations/evaluation-Ivanoe_Megnin-Preiss.md)
+  - [evaluation-Martin_Caubert.md](/evaluations/evaluation-Martin_Caubert.md)
+  - [evaluation-Matteo_Stroher.md](/evaluations/evaluation-Matteo_Stroher.md)
+  - [evaluation-Mohamed_El_Ouahabi.md](/evaluations/evaluation-Mohamed_El_Ouahabi.md)
+  - [evaluation-Raphael_Roche.md](/evaluations/evaluation-Raphael_Roche.md)
+  - [evaluation-Valentin_Jaeckel.md](/evaluations/evaluation-Valentin_Jaeckel.md)
 
 ## Présentation du projet
 
