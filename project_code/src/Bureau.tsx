@@ -7,7 +7,7 @@ interface propsBureau {
   prod: number;
   dys: number;
   logs: string[];
-  logAddDys: (message: string) => void;
+  logAddDys: (message: string, isDys: boolean) => void;
   resetGold: () => void;
   getReduce: (val: number) => void;
 }
@@ -34,7 +34,7 @@ export default function Bureau({
 
   useEffect(() => {
     if (dys % 3 == 2) {
-      logAddDys("Dysfonctionnement votre production est moindre");
+      logAddDys("Dysfonctionnement votre production est moindre", true);
     }
   }, [dys]);
 
@@ -43,7 +43,8 @@ export default function Bureau({
       getReduce(dysReduce + 5);
       setDysReduce(dysReduce + 5);
       logAddDys(
-        "Les dysfonctionnements de votre service ont diminués voir disparus mais votre production s'est arrêté"
+        "Les dysfonctionnements de votre service ont diminués voir disparus mais votre production s'est arrêté",
+        false
       );
       resetGold();
     }

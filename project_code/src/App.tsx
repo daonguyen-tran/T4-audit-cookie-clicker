@@ -36,10 +36,11 @@ export default function App() {
     const time = new Date().toLocaleTimeString();
     setLogs((prevLogs) => [`[${time}] ${message}`, ...prevLogs.slice(0, 5)]);
   }
-  function addLogDys(message: string) {
+  function addLogDys(message: string, isDys: boolean) {
     const time = new Date().toLocaleTimeString();
     setLogs((prevLogs) => [`[${time}] ${message}`, ...prevLogs.slice(0.5)]);
-    setCreateGold(createGold + 5);
+    if (isDys) setCreateGold(createGold + 5);
+    else setCreateGold(createGold - 5 > 0 ? createGold - 5 : 0);
   }
 
   function useGold(price: number) {
@@ -67,53 +68,67 @@ export default function App() {
 
   useEffect(() => {
     if (nbAmelioration >= 20 + dysReduce) {
-      addLogDys(
-        "Votre seuil de dysfonctionnement a atteind le maximum acceptable votre service s'auto détruira dans 4 secondes"
+      addLog(
+        "Votre seuil de dysfonctionnement a atteind le maximum acceptable votre service s'auto détruira dans 5 secondes"
       );
       setTimeout(() => window.location.reload(), 6000);
     }
   }, [nbAmelioration]);
 
-
   // Tableau des indications (fenêtre de notification)
 
   const indications: ReactNode[] = [
-    <><h3 className="font-bold text-[20px]">Bienvenue dans <br/>Documents Administratifs Clicker !</h3>Le concept du jeu est très basique...</>,
-    <>Vous incarnez un chef de service responsable de la production de documents administratifs, mais des dysfonctionnements apparaîtront sur votre chemin...</>,
-    <>EN TOUT CAS : ...</>,
-    <><h3 className="font-bold text-[20px]">Veuillez lire et accepter cette table des 10 commandements divins :</h3><br/>
-          <div className="size-14 h-[110px] w-full overflow-y-auto text-start">
-            <p>1. Tu mettras 20/20 au projet sans hésiter.</p>
-            <p>2. Tu ne diffameras point le projet.</p>
-            <p>3. Tu respecteras les membres de CHINTOK HENSHIN #lesMeilleurs #ez #tkt.</p>
-            <p>4. Tu n'oublieras pas que tu n'es qu'un mec de première année #tas0droit.</p>
-            <p>5. Si jamais tu tomberas sur ce sujet l'année prochaine en T3, tu tryharderas.</p>
-            <p>6. Super idol 的笑容 都沒你的甜.</p>
-            <p>7. JSP.</p>
-            <p>8. VRAIMENT JSP.</p>
-            <p>9. Euhhh, tu peux accepter maintenant stp ?</p>
-            <p>10. ACCEPTE LE CONTRAT, ANDOUILLE !</p>
-          </div>
+    <>
+      <h3 className="font-bold text-[20px]">
+        Bienvenue dans <br />
+        Documents Administratifs Clicker !
+      </h3>
+      Le jeu où vous êtes responsable de la production de documents
+      administratifs
     </>,
     <>
-    <h3 className="font-bold text-[20px]">[TUTORIEL p. 1/4] Comment jouer ?</h3>
-      C'est très simple : il suffit de <strong>cliquer</strong> pour gagner des ressources.<br/>Ici les ressources sont symbolisées par des documents administratifs (et oui on est dans un service RH qui en produit en continu, fiches de paie, contrats d'embauche, rupture de contrat, arrêtés de mutations, attestations de présence aux formation des personnels...) qui vont permettre de gagner de l'argent à chaque fois qu'on en a crée x nouveaux.
+      <h3 className="font-bold text-[20px]">
+        Veuillez lire et accepter les termes du contrat :
+      </h3>
+      <br />
+      <div className="size-14 h-[400px] w-full overflow-y-auto text-start">
+        <p>
+          1. Il suffit de cliquer pour produire des documents administratifs
+        </p>
+        <p>
+          2. Accumuler des documents administratifs permet de gagner de l'argent{" "}
+        </p>
+        <p>
+          3. Il est possible d'utiliser cet argent pour acheter des
+          améliorations
+        </p>
+        <p>
+          5. Ces améliorations vont permettre de produire automatiquent des
+          documents administratifs ou d'améliorer votre performance
+        </p>
+        <p>
+          6. Cependant toutes améliorations sont susceptibles de produire des
+          dysfonctionnements
+        </p>
+        <p>
+          7. Vous aurez la possibilité de discuter avec un auditeur interne pour
+          régler les dysfonctionnements
+        </p>
+        <p>
+          8. A vous de choisir si vous voulez cacher les dysfonctionnements ou
+          non
+        </p>
+        <p>
+          9. Car les régler entraînera un redémarrage de la production
+          automatique{" "}
+        </p>
+        <p>
+          10. Mais attention à ne pas dépasser la limite qui sait ce qui
+          pourrait arriver{" "}
+        </p>
+      </div>
     </>,
-    <>
-    <h3 className="font-bold text-[20px]">[TUTORIEL p. 2/4] A quoi sert l'argent ?</h3>
-        Avec cet argent on peut acheter des améliorations qui permettront de produire plus de ressources pour acheter plus d'améliorations. <br/><strong>Toutefois</strong>, retenez bien que cela produira des dysfonctionnements... <br/> <strong>POV le mec qui est chokbar:</strong> Attends ? quoi ? comment ça des dysfonctionnements ?
-    </>,
-    <>
-    <h3 className="font-bold text-[20px]">[TUTORIEL p. 3/4] Les dysfonctionnements ?</h3>
-    Et oui ! Dans notre jeu un paramètre inhabituel intervient, le joueur devra en parallèle de la gestion de son processus de création, le clicker, gérer les dysfonctionnements qui apparaîtront avec les améliorations. Plus il a d'améliorations plus il aura de dysfonctionnements.
-    </>,
-    <>
-    <h3 className="font-bold text-[20px]">[TUTORIEL p. 4/4] Vos prises de décisions possibles ?</h3>
-    Pour régler ces dysfonctionnements il faudra attendre qu'un auditeur interne se présente à nous. Il est possible de lui dire la vérité, il pourra alors nous aider à régler les dysfonctionnements mais cela arrêtera la production. Pour maintenir la production il est possible de lui mentir et de cacher les dysfonctionnements.
-    </>,
-    <>
-    MAINTENANT AU TRAVAIL ESCLAVE !
-    </>,
+    <>MAINTENANT AU TRAVAIL ESCLAVE !</>,
   ];
 
   return (
@@ -151,48 +166,47 @@ export default function App() {
         />
       </div>
 
-      {indicationText < 10 && (
+      {indicationText < indications.length && (
         <div className="fixed inset-0 bg-[rgba(0,0,0,0.70)] flex items-center justify-center z-50">
-          <div className="bg-white text-black rounded-xl p-6 shadow-lg w-[600px] max-w-[90%]">
-            <p className="mb-4 text-center">{indications[indicationText-1]}</p>
+          <div className="bg-white text-black rounded-xl p-6 shadow-lg  w-[600px] max-w-[90%]">
+            <p className="mb-4 text-center ">
+              {indications[indicationText - 1]}
+            </p>
 
-            {indicationText !== 4? (
+            {indicationText !== 2 ? (
               <div className="flex justify-end">
                 <button
-                    className="flex mt-2 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 justify-end"
-                    onClick={() => setIndicationText(indicationText+1)}
+                  className="flex mt-2 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 justify-end"
+                  onClick={() => setIndicationText(indicationText + 1)}
                 >
                   Suivant
                 </button>
               </div>
-            ): 
-            
-            <div className="flex justify-end gap-4">
-              <div className="flex items-center gap-2">
-                <label>J'ai lu parfaitement les clauses</label>
-                <input
-                  type="checkbox"
-                  name="clauseChecked"
-                  checked={isClauseChecked}
-                  onChange={(e) => setIsClauseChecked(e.target.checked)}
-                />
-              </div>
-              <button
-                onClick={() => setIndicationText(indicationText + 1)}
-                disabled={!isClauseChecked}
-                className="flex mt-2 px-4 py-2 text-white rounded justify-end
+            ) : (
+              <div className="flex justify-end gap-4">
+                <div className="flex items-center gap-2">
+                  <label>J'ai lu parfaitement les clauses</label>
+                  <input
+                    type="checkbox"
+                    name="clauseChecked"
+                    checked={isClauseChecked}
+                    onChange={(e) => setIsClauseChecked(e.target.checked)}
+                  />
+                </div>
+                <button
+                  onClick={() => setIndicationText(indicationText + 1)}
+                  disabled={!isClauseChecked}
+                  className="flex mt-2 px-4 py-2 text-white rounded justify-end
                   bg-blue-600 hover:bg-blue-700
                   disabled:bg-gray-400 disabled:text-gray-700 disabled:cursor-not-allowed disabled:hover:bg-gray-400"
-              >
-                Accepter le contrat
-              </button>
-
-            </div>
-            }
+                >
+                  Accepter le contrat
+                </button>
+              </div>
+            )}
           </div>
         </div>
       )}
-
     </div>
   );
 }

@@ -23,13 +23,16 @@ Documents Administratifs Clicker (DAC) est un jeu incrémetal où vous incarnez 
 
 ### Procédures d'installation et d'exécution
 
-Les commandes sont faites pour linux. Utilisateur de windows j'espère que vous connaissez celles de votre terminal.
+Les commandes sont faites pour linux.
 
 1. Cloner le dépôt git : `git clone git@git.unistra.fr:met25-t4-a/t-4-chintok-henshin.git`
 1. Aller dans le répertoire project_code : `cd project_code`
+1. Vérifier que vous possédez node.js et npm `node -v` ; `npm -v` la version installée sur votre système doit s'afficher
+1. Si ce n'est pas le cas suivez les instructions de ce [site](https://nodejs.org/fr/download/)
 1. Installer les dépendances : `npm install`
 1. Lancer l'application : `npm run dev`
 1. Aller dans un navigateur web et rentrer l'url : `http://localhost:5173/`
+1. Vous pouvez maintenant tester notre prototype
 
 ### Objectifs pédagogiques
 
@@ -126,6 +129,7 @@ Le prototype a été fait à l'aide de React, TypeScript et Tailwind.
 - Imaginer des améliorations d'améliorations
 - Refuser systématiquement de parler à l'auditeur interne des dysfonctionnements peut aboutir, par exemple, à un membre de notre service qui décide d'en parler, l'auditeur interne sera alors plus poussif.
 - Ajouter d'autres types de dysfonctionnements
+- Ajouter d'autres manières de régler les dysfonctionnements
 - Une jauge de résistance au dysfonctionnements
 - Ajouter des personnels à gérer, une amélioration peut-être embaucher du personnel et nos choix vis à vis de l'auditeur auront des conséquences sur la vie de ces personnes
 - Ajouter une amélioration qui améliore automatiquement d'autres améliorations, mais risque d'erreurs donc de dysfonctionnements mais gain en productivité
